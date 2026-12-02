@@ -14,7 +14,7 @@ const OPTIONS = [
   {id:'refill',name:'리필 단품',          desc:'리필 15g + 퍼프 1개',            price:22000}
 ];
 const SHADES = [{n:'17 Pearl',c:'#fcf1f6'},{n:'21 Petal',c:'#f7e5ee'},{n:'23 Silk',c:'#f1dae6'}];
-const CODES = {MUSE10:{rate:.10,label:'인스타그램 10%'}, SHORTS10:{rate:.10,label:'숏츠 10%'}, YUI15:{rate:.15,label:'크리에이터 15%'}, APP3000:{won:3000,label:'앱 쿠폰'}};
+const CODES = {MUSE10:{rate:.10,label:'인스타그램 10%'}, SHORTS10:{rate:.10,label:'숏츠 10%'}, YUI15:{rate:.15,label:'크리에이터 15%'}, APP3000:{won:3000,label:'앱 쿠폰'}, HEART10:{rate:.10,label:'하트 게임 10%'}, HEART15:{rate:.15,label:'하트 게임 15%'}, HEART20:{rate:.20,label:'하트 게임 20%'}};
 const RIBBON_PRICE = 3000;
 
 /* ---- 장바구니 (모든 페이지 공유) ---- */
@@ -164,14 +164,24 @@ const ROUTES = {
   instagram:{msg:'인스타그램에서 오셨군요! 첫 구매 <b>10% 할인 코드 MUSE10</b>이 결제할 때 자동으로 들어가요', code:'MUSE10'},
   shorts:{msg:'유이의 GRWM 숏츠 보고 오셨군요! <b>시청자 10% 코드 SHORTS10</b>이 자동으로 들어가요', code:'SHORTS10'},
   influencer:{msg:'크리에이터 추천으로 오셨군요! <b>15% 코드 YUI15</b>이 자동으로 들어가요', code:'YUI15'},
-  qr:{msg:'QR 코드로 오셨군요! 앱을 설치하면 <b>3,000원 쿠폰 APP3000</b>을 드려요', code:'APP3000'}
+  qr:{msg:'QR로 오신 분께만! <b>하트 게임</b>에서 이기면 할인 쿠폰을 드려요 · <a href="event.html" style="color:#c0477a;font-weight:500;text-decoration:underline">게임하러 가기 →</a>', code:null}
 };
 function initRoute(){
   const from = new URLSearchParams(location.search).get('from');
   if(!ROUTES[from] || !$('welcome')) return;
   $('welcomeText').innerHTML = ROUTES[from].msg; $('welcome').style.display = 'block'; document.body.classList.add('has-banner');
   const fit = ()=> document.body.style.setProperty('--bh', $('welcome').offsetHeight + 'px'); fit(); addEventListener('resize', fit);
-  try{ sessionStorage.setItem('mdy_code', ROUTES[from].code); }catch(e){}
+  try{ if(ROUTES[from].code) sessionStorage.setItem('mdy_code', ROUTES[from].code); }catch(e){}
+  if(from==='qr'){ try{ localStorage.setItem('mdy_qr','1'); }catch(e){} if(!/event\.html/.test(location.pathname)) showInvite(); }
+}
+function isQR(){ try{ return localStorage.getItem('mdy_qr')==='1' || new URLSearchParams(location.search).get('from')==='qr'; }catch(e){ return false; } }
+function showInvite(){
+  const d = document.createElement('div'); d.className = 'invite open'; d.id = 'invite';
+  d.innerHTML = `<div class="box"><button class="x" onclick="this.closest('.invite').remove()" aria-label="닫기">×</button>
+    <span class="pill">QR Special</span><h3>하트를 잡고 쿠폰 받기</h3>
+    <p>QR로 들어오신 분께만 열리는 미니 게임이에요.<br>30초 동안 하트를 톡톡 잡아보세요!</p>
+    <div class="btnrow" style="justify-content:center"><a class="btn" href="event.html">게임 시작하기</a><button class="btn line" onclick="this.closest('.invite').remove()">나중에</button></div></div>`;
+  document.body.appendChild(d);
 }
 function closeBanner(){ $('welcome').style.display='none'; document.body.classList.remove('has-banner'); }
 
@@ -212,3 +222,113 @@ document.addEventListener('DOMContentLoaded', ()=>{
   const last = store.get('mdy_last_order', null);
   if($('coDone') && new URLSearchParams(location.search).get('order')==='last' && last) showOrder(last);
 });
+
+/* ===== QR 전용 하트 게임 (두더지 잡기) ===== */
+const GAME_SEC = 30;
+const HEART_SVG = (c1,c2,id)=>`<svg viewBox="0 0 100 92"><defs><radialGradient id="${id}" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></radialGradient></defs>
+  <path d="M50 88 C20 66 4 50 4 28 C4 13 16 4 29 4 C39 4 46 10 50 18 C54 10 61 4 71 4 C84 4 96 13 96 28 C96 50 80 66 50 88Z" fill="url(#${id})" stroke="#fff" stroke-width="3"/>
+  <ellipse cx="30" cy="24" rx="12" ry="7" fill="#fff" opacity=".6" transform="rotate(-25 30 24)"/></svg>`;
+const BONUS_SVG = `<svg viewBox="0 0 100 92"><defs><radialGradient id="gb" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#fbe9f3"/><stop offset="1" stop-color="#e7c6d9"/></radialGradient></defs>
+  <path d="M50 88 C20 66 4 50 4 28 C4 13 16 4 29 4 C39 4 46 10 50 18 C54 10 61 4 71 4 C84 4 96 13 96 28 C96 50 80 66 50 88Z" fill="url(#gb)" stroke="#d9a8c4" stroke-width="3"/>
+  <image href="logo.png" x="24" y="16" width="52" height="56"/></svg>`;
+const TRAP_SVG = `<svg viewBox="0 0 100 92"><defs><linearGradient id="gt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d7d2d8"/><stop offset="1" stop-color="#9c93a0"/></linearGradient></defs>
+  <path d="M50 88 C20 66 4 50 4 28 C4 13 16 4 29 4 C39 4 46 10 50 18 L42 34 L56 46 L44 62 L50 88Z" fill="url(#gt)" stroke="#fff" stroke-width="3"/>
+  <path d="M50 18 C54 10 61 4 71 4 C84 4 96 13 96 28 C96 50 80 66 52 86 L58 62 L46 46 L60 34 Z" fill="url(#gt)" stroke="#fff" stroke-width="3" transform="translate(5 2)"/></svg>`;
+const TIERS = [[40,'HEART20','20%'],[30,'HEART15','15%'],[20,'HEART10','10%']];
+let G = null, muted = (()=>{ try{ return localStorage.getItem('mdy_mute')==='1'; }catch(e){ return false; } })();
+let actx = null;
+function sfx(kind){
+  if(muted) return;
+  try{
+    actx = actx || new (window.AudioContext||window.webkitAudioContext)();
+    const notes = kind==='bonus' ? [1047,1319,1568] : kind==='trap' ? [330,247] : kind==='win' ? [784,988,1175,1568] : [1175];
+    notes.forEach((f,i)=>{
+      const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime + i*.07;
+      o.type = kind==='trap' ? 'triangle' : 'sine'; o.frequency.value = f;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.18, t+.01); g.gain.exponentialRampToValueAtTime(.001, t+.35);
+      o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t+.4);
+    });
+  }catch(e){}
+}
+function toggleMute(){ muted = !muted; try{ localStorage.setItem('mdy_mute', muted?'1':'0'); }catch(e){} $('muteBtn').textContent = muted ? '소리 켜기' : '소리 끄기'; }
+const best = ()=> store.get('mdy_best', 0);
+function initGame(){
+  const root = $('gameRoot'); if(!root) return;
+  if(!isQR()){ $('gameLock').style.display='block'; root.style.display='none'; return; }
+  $('muteBtn').textContent = muted ? '소리 켜기' : '소리 끄기';
+  $('best').textContent = best();
+  const board = $('board'); board.innerHTML = '';
+  for(let i=0;i<9;i++){
+    const h = document.createElement('div'); h.className='hole'; h.dataset.i=i;
+    h.innerHTML = '<div class="pop"></div>';
+    h.addEventListener('pointerdown', e=>{ e.preventDefault(); whack(h); });
+    board.appendChild(h);
+  }
+  showStart();
+}
+function showStart(){
+  $('gover').innerHTML = `<span class="pill">QR Special</span><h3>Catch the Hearts</h3>
+    <p>30초 동안 튀어나오는 하트를 톡톡 잡아주세요. 10초마다 더 빨라져요!</p>
+    <div class="rules"><span>💗 하트 +1</span><span>MDY 하트 +3</span><span>깨진 하트 −3</span><span>3연속 콤보부터 +2</span></div>
+    <div class="rules" style="margin-top:6px"><span>20점 10%</span><span>30점 15%</span><span>40점 20% 쿠폰</span></div>
+    <button class="btn" style="margin-top:14px;padding:15px 44px" onclick="startGame()">게임 시작</button>`;
+  $('gover').style.display='flex';
+}
+function level(){ const el = GAME_SEC*1000 - Math.max(0, G.end - performance.now()); return Math.min(2, Math.floor(el/10000)); }
+function startGame(){
+  $('gover').style.display='none';
+  G = {score:0, combo:0, end: performance.now()+GAME_SEC*1000, timers:[], on:true};
+  $('score').textContent = 0; $('combo').textContent = ''; tick(); spawn();
+}
+function tick(){
+  if(!G||!G.on) return;
+  const left = Math.max(0, G.end - performance.now());
+  $('timeLeft').textContent = Math.ceil(left/1000); $('tbarI').style.transform = `scaleX(${left/(GAME_SEC*1000)})`;
+  $('lvl').textContent = 'Lv.' + (level()+1);
+  if(left<=0) return endGame();
+  requestAnimationFrame(tick);
+}
+function spawn(){
+  if(!G||!G.on) return;
+  const lv = level();
+  const holes = [...document.querySelectorAll('.hole:not(.up)')];
+  if(holes.length){
+    const h = holes[Math.floor(Math.random()*holes.length)];
+    const r = Math.random(), kind = r < .14 ? 'bonus' : (r < .14 + .10 + lv*.04 ? 'trap' : 'heart');
+    h.dataset.k = kind;
+    const id = 'g'+Math.random().toString(36).slice(2,7);
+    h.querySelector('.pop').innerHTML = kind==='bonus' ? BONUS_SVG : kind==='trap' ? TRAP_SVG : HEART_SVG('#f8b9d6','#e2689f',id);
+    h.classList.remove('hit'); h.classList.add('up');
+    G.timers.push(setTimeout(()=>h.classList.remove('up'), [1100,850,650][lv]));
+  }
+  G.timers.push(setTimeout(spawn, [720,560,430][lv]));
+}
+function whack(h){
+  if(!G||!G.on) return;
+  if(!h.classList.contains('up')||h.classList.contains('hit')){ G.combo = 0; $('combo').textContent=''; return; }
+  const k = h.dataset.k; let v;
+  if(k==='trap'){ v = -3; G.combo = 0; sfx('trap'); $('gameRoot').classList.remove('shake'); void $('gameRoot').offsetWidth; $('gameRoot').classList.add('shake'); }
+  else { G.combo++; v = (k==='bonus' ? 3 : 1) * (G.combo>=3 ? 2 : 1); sfx(k==='bonus'?'bonus':'hit'); }
+  G.score = Math.max(0, G.score + v); $('score').textContent = G.score;
+  $('combo').textContent = G.combo>=3 ? `${G.combo} COMBO ×2` : '';
+  h.classList.add('hit'); const p = document.createElement('div'); p.className='plus'; p.textContent=(v>0?'+':'')+v; if(v<0) p.style.color='#8d8392'; h.appendChild(p);
+  setTimeout(()=>{ h.classList.remove('up','hit'); p.remove(); }, 380);
+  if(navigator.vibrate) navigator.vibrate(v<0?60:15);
+}
+function endGame(){
+  G.on = false; G.timers.forEach(clearTimeout); document.querySelectorAll('.hole').forEach(h=>h.classList.remove('up'));
+  const s = G.score, nb = s > best(); if(nb) store.set('mdy_best', s); $('best').textContent = best();
+  const tier = TIERS.find(x=>s>=x[0]);
+  const btns = `<div class="btnrow" style="justify-content:center;margin-top:10px">${tier?'<button class="btn" onclick="quickBuy()">쿠폰 쓰고 바로 구매</button>':''}<a class="btn line" href="index.html">홈페이지로 가기</a></div>
+      <button class="btn line" style="margin-top:8px;padding:11px 30px" onclick="startGame()">다시 하기</button>`;
+  if(tier){
+    sfx('win');
+    try{ sessionStorage.setItem('mdy_code', tier[1]); }catch(e){}
+    $('gover').innerHTML = `<span class="pill">You Win!</span><h3>${s}점 ${nb?'· 최고 기록!':''}</h3><p>하트 쿠폰이 발급되었어요. 결제할 때 자동으로 적용돼요.</p>
+      <div class="coupon"><small>HEART COUPON · 수업용 가상 쿠폰</small><b>${tier[1]}</b><span>드리밍 쿠션 ${tier[2]} 할인 · 오늘만 사용 가능</span></div>${btns}`;
+  } else {
+    $('gover').innerHTML = `<span class="pill">Almost!</span><h3>${s}점 ${nb?'· 최고 기록!':''}</h3><p>20점부터 쿠폰을 받을 수 있어요. 한 번 더 도전해볼까요?</p>${btns}`;
+  }
+  $('gover').style.display='flex';
+}
+document.addEventListener('DOMContentLoaded', initGame);

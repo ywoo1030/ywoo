@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light only">
+<meta name="supported-color-schemes" content="light">
+<meta name="theme-color" content="#fefbff">
+<title>Checkout · MUSE DE YOU</title>
+<meta name="description" content="결제 페이지 · 계좌이체">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="page-checkout">
+<div id="welcome"><span id="welcomeText"></span><button onclick="closeBanner()" aria-label="닫기">×</button></div>
+<nav id="nav">
+  <a href="index.html" class="brand"><img src="logo.png" alt="">MUSE DE YOU</a>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="shop.html">Shop</a></li>
+    <li><a href="packaging.html">Packaging</a></li>
+    <li><a href="findus.html">Find Us</a></li>
+    <li><a href="business.html">Business & App</a></li>
+  </ul>
+  <a class="bag" href="checkout.html">Bag <span id="cartCount">0</span></a>
+</nav>
+
+<header class="pagehead">
+  <div class="orb l"></div><div class="orb r"></div>
+  <div class="crumb"><a href="index.html">Home</a> / Checkout</div>
+  <span class="pill" style="margin-top:16px">Checkout</span>
+  <h1>Checkout</h1>
+  <p>주문 정보를 적고 계좌이체로 결제해 주세요</p>
+</header>
+
+<section style="padding-top:30px">
+  <div id="coMain">
+    <form id="orderForm" class="co" onsubmit="placeOrder(event)">
+      <div>
+        <div class="coblock"><h3><i>01</i>주문 상품</h3><div id="coItems"></div></div>
+        <div class="coblock"><h3><i>02</i>배송 정보</h3>
+          <div class="coform">
+            <div><label>받는 분 이름</label><input name="name" required placeholder="김연우" autocomplete="name"></div>
+            <div><label>연락처</label><input name="phone" required placeholder="010-0000-0000" pattern="[0-9\-]{10,13}" inputmode="tel" autocomplete="tel"></div>
+            <div class="full"><label>배송 주소</label><input name="addr" required placeholder="서울시 ○○구 ○○로 00" autocomplete="street-address"></div>
+            <div class="full"><label>입금자명 (받는 분과 다를 때만)</label><input name="payer" placeholder="비워두면 받는 분 이름으로 해요"></div>
+          </div>
+        </div>
+        <div class="coblock"><h3><i>03</i>선물 포장</h3>
+          <div class="giftopt" style="margin-top:0">
+            <label class="chk"><input type="checkbox" id="giftOn"> 네임 리본 서비스 <b style="font-weight:500;margin-left:auto">+₩3,000</b></label>
+            <div class="giftmore coform" id="giftMore">
+              <div class="full"><label>리본에 새길 영어 이름</label><input name="giftName" id="giftName" maxlength="12" placeholder="Youn woo"></div>
+              <div class="full"><label>메시지 카드 (60자까지)</label><textarea name="giftMsg" id="giftMsg" maxlength="60" placeholder="생일 축하해! 오늘도 너가 너의 뮤즈야"></textarea></div>
+            </div>
+          </div>
+        </div>
+        <div class="coblock"><h3><i>04</i>결제 수단</h3>
+          <div class="paym">
+            <label class="on"><input type="radio" name="pay" value="bank" checked> 무통장 계좌이체</label>
+            <label class="off"><input type="radio" name="pay" disabled> 카드 (준비 중)</label>
+          </div>
+          <div class="coform"><div class="full"><label>할인 코드</label><input name="code" id="codeInput" placeholder="MUSE10"></div></div>
+        </div>
+      </div>
+      <aside class="cosum">
+        <div class="coblock"><h3>결제 금액</h3>
+          <div id="coSum"></div>
+          <label class="agree"><input type="checkbox" required> 주문 내용을 확인했고, 계좌이체 결제에 동의해요.</label>
+          <button class="btn" id="payBtn" type="submit">결제하기</button>
+          <p class="note">3만원 이상 무료배송 · 7일 안에 교환·환불</p>
+        </div>
+      </aside>
+    </form>
+  </div>
+  <div id="coDone" style="display:none"></div>
+</section>
+
+<footer>
+  <div class="orb l"></div><div class="orb r"></div>
+  <h2>Thank you</h2>
+  <div class="fmenu"><a href="index.html">Home</a> <a href="about.html">About</a> <a href="shop.html">Shop</a> <a href="packaging.html">Packaging</a> <a href="findus.html">Find Us</a> <a href="business.html">Business & App</a> <a href="checkout.html">Checkout</a></div>
+  <div class="meta">
+    <p class="lora">MUSE DE YOU · CEO Yui Yun · @musedeyou.official</p>
+    <p>2025101727 김연우</p>
+  </div>
+  <small>※ 수업 과제로 만든 가상 브랜드이며, 실제 판매·결제는 이루어지지 않습니다. AI 생성 이미지: ChatGPT 이미지 생성</small>
+</footer>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>

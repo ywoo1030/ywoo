@@ -2,564 +2,82 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MUSE DE YOU · Your Beauty, Your Muse.</title>
-<meta name="description" content="당신만의 아름다움을 발견하고, 자신만의 뮤즈가 되는 순간. MUSE DE YOU">
-<meta name="theme-color" content="#f8eafc">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light only">
+<meta name="supported-color-schemes" content="light">
+<meta name="theme-color" content="#fefbff">
+<title>Your Beauty, Your Muse. · MUSE DE YOU</title>
+<meta name="description" content="당신만의 아름다움을 발견하고, 자신만의 뮤즈가 되는 순간. MUSE DE YOU 공식 홈페이지">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bg:#fefbff; --bg2:#faf0fe; --card:#fdf8fe; --line:#f1e3f5;
-    --ink:#2f2232; --sub:#907197; --muted:#c5b4ca;
-    --pink:#f3dff7; --hot:#e5b9ef; --lav:#f5eaf8; --mint:#e2f4f6;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;font-weight:300;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-  a{color:inherit;text-decoration:none}
-  img{max-width:100%;display:block}
-  .lora{font-family:'Lora',serif}
-  .pill{display:inline-block;padding:4px 18px;border-radius:30px;background:#f9edfc;border:1px solid #f2dbf7;font-size:13px;color:var(--sub);font-family:'Lora',serif}
-  .cap{font-family:'Lora',serif;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--sub)}
-  .ico{flex:none;width:52px;height:52px;border-radius:16px;background:linear-gradient(145deg,#fff,#f9edfc);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(229,185,239,.25)}
-  .ico svg{width:26px;height:26px;stroke:#b282be;stroke-width:1.3;fill:none;stroke-linecap:round;stroke-linejoin:round}
-
-  /* 유입 배너 */
-  #welcome{display:none;position:fixed;top:0;left:0;right:0;z-index:40;background:linear-gradient(90deg,#f3daf9,#f5e8f9,#dff2f5);color:var(--ink);text-align:center;padding:11px 46px;font-size:13.5px}
-  #welcome b{font-weight:500;color:#b15ac7}
-  #welcome button{position:absolute;right:16px;top:7px;background:none;border:0;color:var(--ink);font-size:18px;cursor:pointer}
-
-  /* NAV */
-  nav{position:fixed;left:0;right:0;top:0;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:22px 5vw;transition:.3s}
-  nav.solid{background:rgba(253,248,254,.85);backdrop-filter:blur(10px);padding:14px 5vw;border-bottom:1px solid var(--line)}
-  body.has-banner nav{top:42px}
-  .brand{display:flex;align-items:center;gap:10px;font-family:'Lora',serif;font-size:17px;letter-spacing:.04em}
-  .brand img{width:34px}
-  nav ul{display:flex;gap:30px;list-style:none;font-family:'Lora',serif;font-size:14.5px;color:var(--sub)}
-  nav ul a:hover{color:var(--ink)}
-  .bag{position:relative;background:#fff;border:1px solid var(--hot);border-radius:30px;padding:6px 18px;font-family:'Lora',serif;font-size:14px;cursor:pointer;color:var(--ink)}
-  .bag span{position:absolute;top:-6px;right:-6px;width:19px;height:19px;border-radius:50%;background:var(--hot);color:#fff;font-size:11px;line-height:19px;font-family:'Noto Sans KR'}
-
-  /* HERO — PPT 표지 */
-  .hero{isolation:isolate;background:radial-gradient(ellipse at 50% 40%,#fff 0%,#fdf8fe 55%,#fcf5fe 100%);position:relative;height:100vh;min-height:620px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden}
-  .orb{position:absolute;border-radius:50%;width:min(44vw,560px);aspect-ratio:1;top:50%;z-index:-1}
-  .orb.l{left:50%;transform:translate(-88%,-52%);background:linear-gradient(160deg,#f2d9f8 0%,#f4e6f8 45%,#f8f2fa 78%,#fcfafc 100%);box-shadow:-40px -30px 90px 14px rgba(205,238,244,.95)}
-  .orb.r{left:50%;transform:translate(-12%,-48%);background:linear-gradient(200deg,#faf4fc 0%,#f3e8f6 45%,#f3ddf9 80%,#f6e4fa 100%);opacity:.9;box-shadow:0 0 80px rgba(240,212,247,.7)}
-  .orb{animation:breathe 9s ease-in-out infinite}
-  .orb.r{animation-delay:-4s}
-  @keyframes breathe{50%{filter:brightness(1.03) saturate(1.1)}}
-  .hero .tag{font-family:'Lora',serif;font-size:clamp(17px,1.8vw,24px);color:var(--sub)}
-  .hero h1{font-family:'Lora',serif;font-weight:400;font-size:clamp(48px,8.5vw,118px);line-height:1.1;letter-spacing:.01em;margin:4px 0 18px}
-  .hero p{font-size:15px;color:var(--sub)}
-  .scroll{position:absolute;bottom:34px;font-family:'Lora',serif;font-size:12px;letter-spacing:.2em;color:var(--muted)}
-  .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:34px}
-  .btn{display:inline-block;padding:13px 32px;border-radius:40px;background:#f2d6fc;color:#6b3d80;font-weight:500;border:1px solid #ddb0e8;box-shadow:0 8px 22px rgba(226,187,235,.4);font-family:'Lora','Noto Sans KR',serif;font-size:14.5px;cursor:pointer;transition:.25s}
-  .btn:hover{filter:brightness(1.05);transform:translateY(-2px)}
-  .btn.line{background:#fff;color:#b15ac7;box-shadow:none}
-  .btn.line:hover{background:#fcf5fe}
-
-  section{padding:130px 5vw}
-  .wrap{max-width:1180px;margin:0 auto}
-
-  /* LOGO — PPT 2장 */
-  .logo-sec{text-align:center;padding:150px 5vw}
-  .logo-sec img{width:min(300px,60vw);margin:0 auto 26px}
-  .logo-sec h2{font-family:'Lora',serif;font-weight:600;font-size:24px;letter-spacing:.02em}
-  .logo-sec p{font-size:18px;color:#392a3d;margin-top:6px}
-
-  /* CEO — PPT 3장 */
-  .ceo{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center}
-  .ceo .photo{border-radius:50%;overflow:hidden;aspect-ratio:1;width:100%;max-width:500px;justify-self:center}
-  .ceo .photo img{width:100%;height:100%;object-fit:cover}
-  .ceo h2{font-family:'Lora',serif;font-weight:400;font-size:clamp(52px,6vw,76px);line-height:1.15;margin:16px 0 26px;padding-bottom:30px;border-bottom:1px solid var(--line)}
-  .ceo .story{color:var(--sub);font-size:15px;margin-bottom:34px}
-  .feat{display:flex;gap:22px;margin-bottom:30px}
-  .feat h3{font-family:'Lora',serif;font-weight:400;font-size:22px;line-height:1.3}
-  .feat p{font-size:14.5px;color:var(--sub);margin-top:4px}
-
-  /* BRAND / INSTAGRAM — PPT 4장 */
-  .insta{display:grid;grid-template-columns:.85fr 1fr;gap:5vw;align-items:center}
-  .igbox{background:#fff;border-radius:30px;padding:36px 30px;border:1px solid #ececec;box-shadow:0 18px 44px rgba(0,0,0,.06)}
-  .igtop{display:flex;align-items:center;gap:26px;margin-bottom:26px}
-  .igtop .av{width:86px;height:86px;border-radius:50%;border:1px solid var(--line);padding:6px}
-  .igtop b{font-family:'Lora',serif;font-weight:400;display:block;margin-bottom:6px}
-  .stats{display:flex;gap:26px;font-size:13px;text-align:center}
-  .stats strong{display:block;font-family:'Lora',serif;font-weight:400;font-size:17px}
-  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
-  .grid3>*{aspect-ratio:3/4;object-fit:cover;width:100%}
-  .grid3 .q{background:#fff;border:1px solid #eeeeee;font-size:12px;color:#333;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px}
-  .insta h2{font-family:'Lora',serif;font-weight:400;font-size:clamp(34px,4vw,50px);line-height:1.2}
-  .handle{display:flex;align-items:center;gap:14px;margin:16px 0 30px;font-family:'Lora',serif;color:var(--sub)}
-  .graycard{background:linear-gradient(145deg,#fff,#fcf5fe 60%,#f9f2fb);border:1px solid var(--line);border-radius:32px;box-shadow:0 14px 40px rgba(229,185,239,.2);padding:40px 50px}
-  .graycard div+div{margin-top:28px}
-  .graycard b{display:block;font-family:'Lora',serif;font-weight:600;font-size:19px;color:#925f9f}
-  .tags{margin-top:30px;color:var(--sub);font-size:15px}
-  .tags li{margin:10px 0 0 20px}
-
-  /* PRODUCT — PPT 5장 */
-  .product{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:start}
-  .ptitle{display:flex;gap:22px;align-items:flex-start}
-  .ptitle h2{font-family:'Lora',serif;font-weight:400;font-size:clamp(26px,2.6vw,34px);line-height:1.2}
-  .ptitle p{font-size:15px;margin-top:6px}
-  .specs{margin:44px 0 0 68px}
-  .specs div{margin-bottom:24px}
-  .specs b{display:block;font-family:'Lora',serif;font-weight:600;font-size:20px;color:#925f9f}
-  .pimg{border-radius:40px;overflow:hidden;box-shadow:0 30px 70px rgba(229,185,239,.35);position:sticky;top:100px}
-  .buybox{margin:40px 0 0 68px;padding-top:34px;border-top:1px solid var(--line)}
-  .opts{display:grid;gap:10px;margin:12px 0 26px}
-  .opt{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border:1px solid var(--line);border-radius:18px;cursor:pointer;background:#fff;transition:.2s}
-  .opt:hover{border-color:#d6cdd8}
-  .opt.on{border-color:var(--hot);background:#fdf8fe;box-shadow:0 0 0 1px var(--hot)}
-  .opt strong{font-weight:400;font-size:15px}
-  .opt small{display:block;color:var(--muted);font-size:12.5px}
-  .opt .pr{font-family:'Lora',serif;font-size:18px}
-  .opt em{font-style:normal;font-family:'Lora',serif;font-size:11px;letter-spacing:.08em;background:var(--pink);color:#a862ba;border-radius:20px;padding:1px 9px;margin-left:8px}
-  .shades{display:flex;gap:10px;margin:12px 0 28px;flex-wrap:wrap}
-  .shade{display:flex;align-items:center;gap:9px;padding:6px 16px 6px 7px;border:1px solid var(--line);border-radius:30px;cursor:pointer;font-family:'Lora',serif;font-size:13.5px;background:#fff}
-  .shade i{width:22px;height:22px;border-radius:50%}
-  .shade.on{border-color:var(--hot);background:#fdf8fe}
-  .buy{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-  .qty{display:flex;border:1px solid var(--line);border-radius:30px;background:#fff}
-  .qty button{width:40px;border:0;background:none;font-size:17px;cursor:pointer;color:var(--ink)}
-  .qty span{width:28px;text-align:center;line-height:46px;font-family:'Lora',serif}
-  .buy .btn{flex:1;min-width:130px;text-align:center}
-
-  /* DESIGN STORY — PPT 6~8장 */
-  .gray{background:linear-gradient(180deg,#fdf8fe,#fbf1fe 50%,#faf4fc)}
-  .center{text-align:center}
-  .h2{font-family:'Lora',serif;font-weight:400;font-size:clamp(34px,4vw,48px);line-height:1.2}
-  .ba{display:grid;grid-template-columns:1fr 120px 1fr;align-items:center;gap:2vw;margin:60px auto 0;max-width:1000px}
-  .ba figure img{max-height:380px;margin:0 auto}
-  .ba figcaption{text-align:center;font-family:'Lora',serif;color:var(--sub);margin-top:14px}
-  .ba svg{width:100px;stroke:#d0a2dc;fill:none;stroke-width:1.5;margin:0 auto;display:block}
-  .reason{max-width:640px;margin:56px auto 0;text-align:center}
-  .reason h3{font-family:'Lora',serif;font-weight:400;font-size:26px;margin:16px 0 22px}
-  .reason p{background:rgba(255,255,255,.75);border:1px solid var(--line);border-radius:26px;padding:26px 36px;color:var(--sub);font-size:15px}
-
-  /* 4칸 그리드 — PPT 9장 스타일 */
-  .four{display:grid;grid-template-columns:repeat(2,1fr);gap:56px 6vw;max-width:980px;margin:70px auto 0}
-  .four>div{border-top:1px solid #ecd5f2;padding-top:26px}
-  .four h3{font-family:'Lora','Noto Sans KR',serif;font-weight:400;font-size:24px;margin:16px 0 10px}
-  .four p{font-size:14.5px;color:var(--sub)}
-  .four .lnk{display:inline-block;margin-top:14px;font-family:'Lora',serif;font-size:13.5px;color:#b15ac7;border-bottom:1px solid #e5b9ef}
-  .four .big{font-family:'Lora',serif;font-size:48px;line-height:1;color:#daa9e6}
-  .four .big small{font-size:18px;color:var(--muted);margin-left:4px}
-  .flow{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;margin-top:40px;font-family:'Lora','Noto Sans KR',serif;font-size:14.5px}
-  .flow span{padding:9px 22px;border-radius:30px;background:#fff;border:1px solid var(--line);box-shadow:0 6px 16px rgba(229,185,239,.18)}
-  .flow i{font-style:normal;color:var(--hot)}
-
-  /* APP */
-  .app{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center}
-  .phonewrap{isolation:isolate;position:relative;display:flex;justify-content:center}
-  .phonewrap .orb{width:380px;top:50%}
-  .phonewrap .orb.l{transform:translate(-80%,-50%)}
-  .phonewrap .orb.r{transform:translate(-20%,-50%)}
-  .phone{position:relative;width:270px;height:540px;border-radius:46px;background:linear-gradient(180deg,#fcf5fe,#fff 45%);border:9px solid #fff;outline:1px solid var(--line);overflow:hidden;box-shadow:0 30px 70px rgba(226,187,235,.35);text-align:center}
-  .phone .in{padding:56px 22px 0}
-  .phone img{width:96px;margin:0 auto 10px}
-  .phone .t{font-family:'Lora',serif;font-size:18px}
-  .phone .s{font-family:'Lora',serif;font-size:12px;color:var(--sub)}
-  .phone .row{margin-top:12px;padding:13px 16px;border-radius:16px;background:#fff;border:1px solid var(--line);font-size:12.5px;text-align:left;display:flex;justify-content:space-between}
-  .applist{list-style:none;margin:30px 0}
-  .applist li{display:flex;gap:18px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
-  .applist li .ico{width:44px;height:44px;border-radius:12px}
-  .applist li .ico svg{width:22px;height:22px}
-  .applist b{font-family:'Lora','Noto Sans KR',serif;font-weight:500;display:block;font-size:16px}
-  .applist span{font-size:13.5px;color:var(--sub)}
-  .guide{margin-top:18px;font-size:13px;color:var(--sub);background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 22px}
-
-  /* FOOTER — Thank you */
-  footer{isolation:isolate;position:relative;overflow:hidden;text-align:center;padding:140px 5vw 50px;background:linear-gradient(180deg,#fdf8fe,#fcf5fe)}
-  footer .orb{width:420px;top:42%}
-  footer .orb.l{transform:translate(-85%,-50%)}
-  footer .orb.r{transform:translate(-15%,-50%)}
-  footer h2{font-family:'Lora',serif;font-weight:400;font-size:clamp(40px,6vw,72px)}
-  footer .meta{margin-top:110px;font-size:13px;color:var(--sub)}
-  footer .meta p{margin:2px 0}
-  footer small{display:block;margin-top:22px;font-size:11.5px;color:var(--muted)}
-
-  /* 장바구니 · 결제 */
-  .dim{position:fixed;inset:0;background:rgba(240,212,247,.35);backdrop-filter:blur(2px);z-index:50;display:none}
-  .drawer{position:fixed;top:0;right:-460px;width:430px;max-width:100%;height:100%;background:var(--bg);z-index:60;transition:.35s;display:flex;flex-direction:column}
-  .drawer.open{right:0}
-  .dhead{display:flex;justify-content:space-between;align-items:center;padding:26px 30px;border-bottom:1px solid var(--line)}
-  .dhead h3,.modal h3{font-family:'Lora',serif;font-weight:400;font-size:26px}
-  .x{background:none;border:0;font-size:24px;cursor:pointer;color:var(--ink);line-height:1}
-  .items{flex:1;overflow:auto;padding:6px 30px}
-  .item{display:flex;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);font-size:14px;align-items:center}
-  .item img{width:68px;height:68px;object-fit:cover;border-radius:16px}
-  .item .rm{background:none;border:0;color:var(--muted);font-size:12px;cursor:pointer;text-decoration:underline;font-family:inherit}
-  .empty{text-align:center;color:var(--muted);padding:80px 0;font-family:'Lora',serif}
-  .sum{padding:22px 30px 28px;border-top:1px solid var(--line);font-size:14px}
-  .r{display:flex;justify-content:space-between;padding:6px 0}
-  .r.t{font-size:17px;font-weight:500;margin:6px 0 16px}
-  .sum .btn,.modal .btn{width:100%;text-align:center}
-  .note{font-size:12px;color:var(--muted);margin-top:12px;line-height:1.8}
-
-  .modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-48%);width:540px;max-width:94vw;max-height:92vh;overflow:auto;background:var(--bg);border-radius:32px;z-index:70;padding:38px 40px;display:none;opacity:0;transition:.25s}
-  .modal.open{display:block;opacity:1;transform:translate(-50%,-50%)}
-  .mhead{display:flex;justify-content:space-between;align-items:flex-start}
-  .steps{display:flex;gap:10px;margin:8px 0 22px;font-size:12.5px;color:var(--muted)}
-  .steps .on{color:#b15ac7}
-  form label{display:block;font-size:12.5px;color:var(--sub);margin:14px 0 6px;font-family:'Lora','Noto Sans KR',serif}
-  form input{width:100%;padding:13px 16px;border:1px solid var(--line);border-radius:14px;font-family:inherit;font-size:14px;background:#fff;color:var(--ink)}
-  form input:focus{outline:none;border-color:var(--hot);box-shadow:0 0 0 3px #f8eafc}
-  .pay{display:flex;gap:10px}
-  .pay div{flex:1;border:1px solid var(--line);border-radius:14px;padding:13px;text-align:center;font-size:14px;background:#fff}
-  .pay .on{border-color:var(--hot);background:#fdf8fe;color:#a862ba}
-  .pay .off{color:var(--muted)}
-  .formsum{margin-top:20px;padding:16px 20px;background:var(--bg2);border-radius:18px;font-size:13.5px}
-  .acct{position:relative;overflow:hidden;border-radius:24px;padding:26px 28px;margin:20px 0;background:linear-gradient(135deg,#f2e1f6,#f5edf6 55%,#e4f3f5)}
-  .acct .bk{font-family:'Lora',serif;font-size:13px;color:var(--sub)}
-  .acct .no{font-family:'Lora',serif;font-size:28px;letter-spacing:.03em;margin:4px 0 2px}
-  .acct .hd{font-size:13px;margin-bottom:14px}
-  .acct button{border:1px solid var(--hot);background:#fff;border-radius:20px;padding:5px 16px;font-size:12px;cursor:pointer;font-family:inherit;color:var(--ink)}
-  .info .r{border-bottom:1px solid var(--line);padding:9px 0;font-size:13.5px}
-
-  .toast{position:fixed;bottom:30px;left:50%;transform:translate(-50%,20px);background:#f2d6fc;color:#6b3d80;box-shadow:0 10px 26px rgba(226,187,235,.45);padding:12px 26px;border-radius:30px;font-size:13.5px;z-index:80;opacity:0;transition:.3s;pointer-events:none;white-space:nowrap}
-  .toast.show{opacity:1;transform:translate(-50%,0)}
-
-  .rv{opacity:0;transform:translateY(24px);transition:opacity 1s ease,transform 1s ease}
-  .rv.show{opacity:1;transform:none}
-
-  @media(max-width:900px){
-    nav ul{display:none}
-    .ceo,.insta,.product,.app{grid-template-columns:1fr}
-    .ceo .photo{max-width:340px}
-    .specs,.buybox{margin-left:0}
-    .pimg{position:static}
-    .ba{grid-template-columns:1fr}
-    .ba svg{transform:rotate(90deg);width:70px}
-    .four{grid-template-columns:1fr}
-    .graycard{padding:30px}
-    .orb{width:70vw}
-  }
-
-  /* ===== 네임 리본 선물 포장 ===== */
-  .gift{background:linear-gradient(180deg,var(--bg),var(--bg2))}
-  .giftwrap{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center}
-  .giftbox{background:#fff;border:1px solid var(--line);border-radius:40px;padding:30px;box-shadow:0 26px 60px rgba(229,185,239,.28)}
-  .giftbox svg{width:100%;display:block}
-  .gift h2{font-family:'Lora',serif;font-weight:400;font-size:clamp(32px,3.6vw,46px);line-height:1.2;margin:14px 0 10px}
-  .gift .lead{color:var(--sub);font-size:15px;margin-bottom:26px}
-  .namein{display:flex;gap:10px;align-items:center;margin-bottom:8px}
-  .namein input{flex:1;padding:14px 18px;border:1px solid var(--line);border-radius:30px;font-family:'Lora',serif;font-size:17px;background:#fff;color:var(--ink)}
-  .namein input:focus{outline:none;border-color:var(--hot);box-shadow:0 0 0 3px var(--pink)}
-  .gift .hint{font-size:12.5px;color:var(--muted);margin:0 0 26px 6px}
-  .giftlist{list-style:none;margin-bottom:28px}
-  .giftlist li{display:flex;gap:14px;padding:13px 0;border-top:1px solid var(--line);font-size:14.5px}
-  .giftlist li b{font-weight:500;min-width:96px}
-  .giftlist li span{color:var(--sub)}
-  .giftprice{font-family:'Lora',serif;font-size:22px;margin-bottom:18px}
-  .giftprice small{font-size:13px;color:var(--muted);margin-left:8px;font-family:'Noto Sans KR',sans-serif}
-  .giftopt{border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-top:14px;background:#fff}
-  .giftopt .chk{display:flex;align-items:center;gap:10px;margin:0;font-size:14px;color:var(--ink);cursor:pointer}
-  .giftopt .chk input{width:18px;height:18px;accent-color:#c98ad8}
-  .giftmore{display:none;margin-top:6px}
-  .giftmore.show{display:block}
-  .giftmore textarea{width:100%;padding:12px 16px;border:1px solid var(--line);border-radius:14px;font-family:inherit;font-size:14px;resize:none;height:72px;color:var(--ink)}
-  @media(max-width:900px){ .giftwrap{grid-template-columns:1fr} }
-
-  .pkrow{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
-  .pkcard{background:#fff;border:1px solid var(--line);border-radius:36px;padding:26px 26px 22px;box-shadow:0 24px 56px rgba(229,185,239,.22)}
-  .pkcard svg{width:100%;display:block}
-  .pkphoto{width:100%;display:block;border-radius:24px;height:auto}
-  .ribprev{display:inline-block;margin:6px 0 16px;padding:8px 22px;background:#fbf4e8;border:1px solid #e8dcc8;color:#8e8a96;font-family:'Lora',serif;font-style:italic;font-size:17px;border-radius:4px}
-  .pkcard figcaption{font-size:13.5px;color:var(--sub);text-align:center;margin-top:8px}
-  .pkcard figcaption b{display:block;font-family:'Lora','Noto Sans KR',serif;font-weight:500;color:var(--ink);font-size:15px;margin-bottom:2px}
-  .pkinfo{display:grid;grid-template-columns:1fr 1fr;gap:6vw;margin-top:56px;align-items:start}
-  .namebox{background:#fff;border:1px solid var(--line);border-radius:30px;padding:30px 32px}
-  .namebox h3{font-family:'Lora','Noto Sans KR',serif;font-weight:400;font-size:22px;margin:8px 0 6px}
-  .namebox h3 small{font-size:14px;color:var(--muted);margin-left:6px}
-  .namebox p{font-size:14px;color:var(--sub);margin-bottom:16px}
-  @media(max-width:900px){ .pkrow,.pkinfo{grid-template-columns:1fr} }
-
-  .zoomable{cursor:zoom-in;transition:transform .25s}
-  .zoomable:hover{transform:scale(1.015)}
-  .lightbox{position:fixed;inset:0;z-index:90;background:rgba(40,20,45,.82);display:none;align-items:center;justify-content:center;padding:4vh 4vw;cursor:zoom-out}
-  .lightbox.open{display:flex;animation:lbIn .25s ease}
-  .lightbox img{max-width:100%;max-height:92vh;border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
-  .lightbox .lbx{position:absolute;top:18px;right:24px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.9);font-size:24px;line-height:44px;color:#3a1a2b;cursor:pointer}
-  @keyframes lbIn{from{opacity:0}to{opacity:1}}
-
-  .film{text-align:center}
-  .filmbox{max-width:1100px;margin:46px auto 0;border-radius:32px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 30px 70px rgba(229,185,239,.3)}
-  .filmbox video{width:100%;display:block;aspect-ratio:16/9;background:#fbf4fb}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
-<body>
-
+<body class="page-home">
 <div id="welcome"><span id="welcomeText"></span><button onclick="closeBanner()" aria-label="닫기">×</button></div>
-
 <nav id="nav">
-  <a href="#" class="brand"><img src="logo.png" alt="">MUSE DE YOU</a>
+  <a href="index.html" class="brand"><img src="logo.png" alt="">MUSE DE YOU</a>
   <ul>
-    <li><a href="#about">About</a></li>
-    <li><a href="#shop">Shop</a></li>
-    <li><a href="#gift">Packaging</a></li>
-    <li><a href="#find">Find Us</a></li>
-    <li><a href="#business">Business</a></li>
-    <li><a href="#app">App</a></li>
-    <li><a href="#film">Film</a></li>
+    <li><a href="index.html" class="on" aria-current="page">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="shop.html">Shop</a></li>
+    <li><a href="packaging.html">Packaging</a></li>
+    <li><a href="findus.html">Find Us</a></li>
+    <li><a href="business.html">Business & App</a></li>
   </ul>
-  <button class="bag" onclick="openCart()">Bag <span id="cartCount">0</span></button>
+  <a class="bag" href="checkout.html">Bag <span id="cartCount">0</span></a>
 </nav>
 
-<!-- HERO -->
 <header class="hero">
   <div class="orb l"></div><div class="orb r"></div>
   <div class="tag">Your Beauty, Your Muse.</div>
   <h1>MUSE DE YOU</h1>
   <p>당신만의 아름다움을 발견하고, 자신만의 뮤즈가 되는 순간</p>
   <div class="btns">
-    <a href="#shop" class="btn">Shop the Cushion</a>
-    <a href="#app" class="btn line">Get the App</a>
+    <a href="shop.html" class="btn">Shop the Cushion</a>
+    <a href="packaging.html" class="btn line">Gift Packaging</a>
   </div>
   <div class="scroll">SCROLL</div>
 </header>
 
-<!-- LOGO -->
-<section class="logo-sec">
-  <img src="logo.png" alt="MUSE DE YOU 로고" class="rv">
-  <h2 class="rv">MUSE DE YOU</h2>
-  <p class="rv">당신만의 아름다움을 발견하고, 자신만의 뮤즈가 되는 순간</p>
-</section>
-
-<!-- CEO -->
-<section id="about">
-  <div class="wrap ceo">
-    <div class="photo rv"><img src="ceo.jpg" alt="CEO Yui Yun"></div>
-    <div class="rv">
-      <span class="pill">CEO</span>
-      <h2>Yui Yun</h2>
-      <p class="story">어릴 때부터 화장품을 좋아하던 윤유이는 21살에 대학교를 그만두고 MUSE DE YOU를 시작했습니다. 23살인 지금, 그녀의 쿠션은 많은 사람들이 찾는 ‘국민템’이 되었습니다.</p>
-      <div class="feat">
-        <div class="ico"><svg viewBox="0 0 24 24"><path d="M17.5 4.5a4.5 4.5 0 1 0 3.5 7.3A5 5 0 0 1 17.5 4.5z"/><path d="M6 20h11a3.5 3.5 0 0 0 0-7 5 5 0 0 0-9.6 1.5A3 3 0 0 0 6 20z"/><path d="M5 4v3M3.5 5.5h3"/></svg></div>
-        <div><h3>A Dream Made Beautiful</h3><p>From a childhood passion to a beauty brand built on her own dreams and determination.</p></div>
-      </div>
-      <div class="feat">
-        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="8" cy="7" r="3"/><circle cx="16" cy="7" r="3"/><path d="M2.5 19a5.5 5.5 0 0 1 9.5-3.8A5.5 5.5 0 0 1 21.5 19z"/><path d="M12 18.5l-1.6-1.5a1 1 0 0 1 1.6-1.2 1 1 0 0 1 1.6 1.2z"/></svg></div>
-        <div><h3>Beauty Begins With You</h3><p>We believe that true beauty begins with embracing who you are and expressing your unique charm.</p></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- PRODUCT / SHOP -->
-<section id="shop">
-  <div class="wrap product">
-    <div class="rv">
-      <div class="ptitle">
-        <span class="pill">01</span>
-        <div><h2>THE DREAMING CUSHION</h2><p>Beauty, Wrapped in a Dream.</p></div>
-      </div>
-      <div class="specs">
-        <div><span class="cap">Design Concept</span><b>Dreamy Elegance, Inspired by Jewelry</b></div>
-        <div><span class="cap">Signature Details</span><b>Pearlescent Pink · Heart Stitch · Jewel Accent</b></div>
-        <div><span class="cap">Color Palette</span><b>Lavender Pink · Pearl White · Soft Silver</b></div>
-      </div>
-      <div class="buybox">
-        <span class="cap">Option</span>
-        <div class="opts" id="opts"></div>
-        <span class="cap">Shade</span>
-        <div class="shades" id="shades"></div>
-        <div class="buy">
-          <div class="qty"><button onclick="chQty(-1)" aria-label="빼기">−</button><span id="qty">1</span><button onclick="chQty(1)" aria-label="더하기">+</button></div>
-          <button class="btn" onclick="addCart()">Add to Bag</button>
-          <button class="btn line" onclick="buyNow()">바로 구매</button>
-        </div>
-      </div>
-    </div>
-    <div class="pimg rv"><img src="cushion.jpg" alt="THE DREAMING CUSHION" class="zoomable"></div>
-  </div>
-</section>
-
-<!-- PACKAGE -->
-<section id="gift" class="gift">
+<section id="best">
   <div class="wrap">
-    <div class="center" style="margin-bottom:56px">
-      <span class="pill rv">Packaging</span>
-      <h2 class="rv" style="font-family:'Lora',serif;font-weight:400;font-size:clamp(32px,3.6vw,46px);margin:14px 0 8px">This is How It Arrives</h2>
-      <p class="rv" style="color:var(--sub)">문을 열기 전부터 설레도록, 앤티크한 화이트 박스에 담아 보내드려요.</p>
-    </div>
-
-    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-      <defs>
-        <symbol id="orn" viewBox="0 0 60 60">
-          <path d="M4 56 V22 C4 10 10 4 22 4 H56" fill="none" stroke="currentColor" stroke-width="1.2"/>
-          <path d="M10 56 V26 C10 16 16 10 26 10 H56" fill="none" stroke="currentColor" stroke-width=".7"/>
-          <path d="M22 4 C18 12 24 18 30 14 C34 11 31 6 27 8" fill="none" stroke="currentColor" stroke-width="1"/>
-          <path d="M4 22 C12 18 18 24 14 30 C11 34 6 31 8 27" fill="none" stroke="currentColor" stroke-width="1"/>
-          <path d="M17 17 C22 22 26 20 26 16 M17 17 C22 12 20 9 16 10" fill="none" stroke="currentColor" stroke-width=".9"/>
-          <circle cx="17" cy="17" r="1.6" fill="currentColor"/>
-          <path d="M34 4 q4 -3 8 0 M4 34 q-3 4 0 8" fill="none" stroke="currentColor" stroke-width=".8"/>
-        </symbol>
-        <linearGradient id="pkLid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe9f6"/><stop offset="1" stop-color="#f4dcef"/></linearGradient>
-        <linearGradient id="pkWhite" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f7f1f8"/></linearGradient>
-        <linearGradient id="pkSide" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3ecf5"/><stop offset="1" stop-color="#e9dfee"/></linearGradient>
-        <linearGradient id="ckCase" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdfbff"/><stop offset=".5" stop-color="#e3dde9"/><stop offset="1" stop-color="#f6f2f8"/></linearGradient>
-        <linearGradient id="ckTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#f8dcec"/><stop offset="1" stop-color="#eebcd8"/></linearGradient>
-        <linearGradient id="ribbonG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#f6eef8"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
-        <pattern id="quilt" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0H16M0 0V16" stroke="#fff" stroke-width="1.1" stroke-dasharray="2.2 2.2"/></pattern>
-        <clipPath id="ckClip"><ellipse cx="0" cy="0" rx="92" ry="52"/></clipPath>
-      </defs>
-    </svg>
-
-    <div class="pkrow">
-      <!-- 닫힌 박스 -->
-      <figure class="pkcard rv">
-        <img src="box_closed.jpg" alt="뮤즈 드 유 화이트 앤티크 박스" class="pkphoto zoomable">
-        <figcaption><b>01 · 받았을 때</b>리본 없이 깔끔한 화이트 앤티크 박스. 가운데에 실버 펄 박으로 찍은 MDY 로고</figcaption>
-      </figure>
-
-      <!-- 열린 박스 -->
-      <figure class="pkcard rv">
-        <img src="box_open.jpg" alt="박스를 연 모습: 핑크 완충재 위 쿠션과 네임 리본" class="pkphoto zoomable">
-        <figcaption><b>02 · 열었을 때</b>핑크 종이 완충재 위에 쿠션이 쏙 고정. 네임 리본과 메시지 카드 함께</figcaption>
-      </figure>
-    </div>
-
-    <div class="pkinfo">
-      <div class="rv">
-        <span class="cap">In the Box</span>
-        <ul class="giftlist" style="margin-top:12px">
-          <li><b>화이트 앤티크 박스</b><span>클래식 액자 테두리 + 실버 펄 MDY 로고</span></li>
-          <li><b>핑크 종이 완충재</b><span>폭신한 연핑크 크링클 페이퍼</span></li>
-          <li><b>쿠션 고정 트레이</b><span>배송 중에 쿠션이 움직이지 않게 꽉 잡아줘요</span></li>
-          <li><b>메시지 카드</b><span>하고 싶은 말을 앤티크 카드에 담아 드려요</span></li>
+    <div class="best rv">
+      <img src="cushion.jpg" alt="THE DREAMING CUSHION" class="zoomable">
+      <div>
+        <span class="pill">Best Seller</span>
+        <h2>THE DREAMING CUSHION</h2>
+        <div class="tl">Beauty, Wrapped in a Dream.</div>
+        <div class="price">₩54,000<small>본품 + 리필 세트 · 21 Petal</small></div>
+        <ul>
+          <li><b>커버</b>촉촉한 세미 글로우, 자연스러운 커버</li>
+          <li><b>자외선</b>SPF50+ PA++++</li>
+          <li><b>배송</b>3만원 이상 무료 · 앤티크 화이트 박스 포장</li>
         </ul>
-      </div>
-      <div class="rv namebox">
-        <span class="cap">Option · Name Ribbon</span>
-        <h3>내 이름이 새겨진 리본 <small>+ ₩3,000</small></h3>
-        <p>영어 이름을 적으면 쿠션을 감싼 아이보리 새틴 리본에 새겨 드려요.</p>
-        <div class="namein"><input id="giftNamePreview" maxlength="12" placeholder="Youn woo" autocomplete="off"></div>
-        <div>리본 미리보기 · <span class="ribprev" id="ribbonName">Youn woo</span></div>
-        <button class="btn" onclick="giftOrder()">네임 리본 추가해서 주문하기</button>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- FIND US -->
-<section id="find">
-  <div class="wrap insta">
-    <div class="igbox rv">
-      <div class="igtop">
-        <img class="av" src="logo.png" alt="">
-        <div><b>MUSE DE YOU</b>
-          <div class="stats"><div><strong>5</strong>posts</div><div><strong>1030k</strong>followers</div><div><strong>0</strong>following</div></div>
+        <div class="btnrow">
+          <button class="btn" onclick="quickBuy()">바로 구매</button>
+          <a class="btn line" href="shop.html">상세 보기</a>
         </div>
       </div>
-      <div class="grid3">
-        <img src="feed1.jpg" alt="">
-        <div class="q">What is your muse?</div>
-        <img src="cushion.jpg" alt="">
-        <img src="feed2.jpg" alt="">
-        <img src="logo.png" alt="" style="object-fit:contain;background:#fff;padding:10px">
-      </div>
-    </div>
-    <div class="rv">
-      <h2>MUSE DE YOU Official</h2>
-      <div class="handle"><span class="pill">01</span>@musedeyou.official</div>
-      <div class="graycard">
-        <div><span class="cap">Brand Concept</span><b>Dreamy Beauty, Timeless Elegance</b></div>
-        <div><span class="cap">Target</span><b>Beauty-Loving Women in Their 20s</b></div>
-        <div><span class="cap">Visual Identity</span><b>Lavender Pink · Pearl White · Soft Lavender</b></div>
-      </div>
-      <ul class="tags"><li>What is Your Muse. ✨</li><li>#MUSEDEYOU #YourBeautyYourMuse #DreamyBeauty</li></ul>
-    </div>
-  </div>
-
-  <div class="wrap center" style="margin-top:150px">
-    <span class="pill rv">02</span>
-    <h2 class="h2 rv" style="margin-top:16px">How You Find Us</h2>
-    <p class="rv" style="color:var(--sub);margin-top:10px">소비자가 MUSE DE YOU 홈페이지에 들어오는 4가지 길</p>
-  </div>
-  <div class="four">
-    <div class="rv">
-      <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6"/></svg></div>
-      <h3>Instagram</h3>
-      <p>@musedeyou.official 피드와 스토리를 보고 프로필 링크를 눌러 들어와요. 인스타에서 온 고객에게는 첫 구매 10% 할인 코드를 줘요.</p>
-      <a class="lnk" href="?from=instagram#shop">인스타에서 들어온 화면 보기 →</a>
-    </div>
-    <div class="rv">
-      <div class="ico"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 9.5v5l4-2.5z"/></svg></div>
-      <h3>Shorts · Reels</h3>
-      <p>대표 유이의 ‘Get Ready With Me’ 숏츠 3편. 영상 설명란과 고정 댓글의 링크로 바로 쿠션을 사러 와요.</p>
-      <a class="lnk" href="?from=shorts#shop">숏츠에서 들어온 화면 보기 →</a>
-    </div>
-    <div class="rv">
-      <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l2.2 5.3 5.8.5-4.4 3.8 1.3 5.6L12 15.3 7.1 18.2l1.3-5.6L4 8.8l5.8-.5z"/></svg></div>
-      <h3>Beauty Creators</h3>
-      <p>20대 뷰티 크리에이터가 리뷰하면서 개인 할인 코드를 나눠줘요. 그 코드를 쓰려고 홈페이지를 찾아와요.</p>
-      <a class="lnk" href="?from=influencer#shop">크리에이터 링크로 들어온 화면 보기 →</a>
-    </div>
-    <div class="rv">
-      <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3M14 21h1M21 14v1"/></svg></div>
-      <h3>Pop-up · Package QR</h3>
-      <p>팝업스토어와 제품 상자에 있는 QR코드를 찍으면 홈페이지와 앱 설치 화면으로 바로 연결돼요.</p>
-      <a class="lnk" href="?from=qr#app">QR로 들어온 화면 보기 →</a>
     </div>
   </div>
 </section>
 
-<!-- BUSINESS -->
-<section id="business" class="gray">
-  <div class="wrap center">
-    <span class="pill rv">03</span>
-    <h2 class="h2 rv" style="margin-top:16px">Business Model</h2>
-    <p class="rv" style="color:var(--sub);margin-top:10px">MUSE DE YOU는 이렇게 수익을 내요</p>
-    <div class="flow rv"><span>SNS · 숏츠로 관심</span><i>→</i><span>홈페이지에서 첫 구매</span><i>→</i><span>앱 설치 · 회원가입</span><i>→</i><span>앱 쿠폰으로 다시 구매</span></div>
-  </div>
-  <div class="four" style="text-align:left">
-    <div class="rv"><div class="big">55<small>%</small></div><h3>홈페이지 직접 판매</h3><p>홈페이지에서 쿠션 본품과 세트를 직접 판매해요. 중간 유통이 없어서 남는 돈이 많아요.</p></div>
-    <div class="rv"><div class="big">20<small>%</small></div><h3>앱 회원 재구매</h3><p>앱을 설치한 회원에게 쿠폰과 신제품 소식을 보내서, 한 번 산 고객이 다시 사러 오게 해요.</p></div>
-    <div class="rv"><div class="big">15<small>%</small></div><h3>크리에이터 공동구매</h3><p>크리에이터 할인 코드로 팔리면 판매 금액의 일부를 수수료로 나눠요. 광고비 대신 판매로 이어져요.</p></div>
-    <div class="rv"><div class="big">10<small>%</small></div><h3>팝업 · 한정 굿즈</h3><p>팝업스토어 한정 케이스와 파우치 같은 굿즈로 팬을 모으고 추가 수익을 내요.</p></div>
-  </div>
-</section>
-
-<!-- APP -->
-<section id="app">
-  <div class="wrap app">
-    <div class="phonewrap rv">
-      <div class="orb l"></div><div class="orb r"></div>
-      <div class="phone"><div class="in">
-        <img src="logo.png" alt="">
-        <div class="t">MUSE DE YOU</div>
-        <div class="s">Your Beauty, Your Muse.</div>
-        <div class="row"><span>Welcome Coupon</span><b style="font-weight:500">₩3,000</b></div>
-        <div class="row"><span>My Order</span><span>배송 중</span></div>
-        <div class="row"><span>Find My Shade</span><span>→</span></div>
-        <div class="row"><span>New · Pop-up News</span><span>→</span></div>
-      </div></div>
-    </div>
-    <div class="rv">
-      <span class="pill">04</span>
-      <h2 class="h2" style="margin-top:16px">MUSE DE YOU App</h2>
-      <p style="color:var(--sub);margin-top:8px">앱으로 더 가까이, 나만의 뮤즈를 매일.</p>
-      <ul class="applist">
-        <li><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M3 12h18M12 8v13M12 8C10 4 6.5 4.5 7.5 7.5 8.2 8.6 12 8 12 8zM12 8c2-4 5.5-3.5 4.5-.5-.7 1.1-4.5.5-4.5.5"/></svg></div><div><b>앱 전용 쿠폰</b><span>설치하면 바로 3,000원 할인</span></div></li>
-        <li><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z"/></svg></div><div><b>나에게 맞는 호수 찾기</b><span>피부 톤을 고르면 딱 맞는 쿠션 호수를 알려줘요</span></div></li>
-        <li><div class="ico"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></div><div><b>신제품 · 팝업 알림</b><span>새 소식을 가장 먼저 알려줘요</span></div></li>
-      </ul>
-      <button class="btn" id="installBtn" onclick="installApp()">앱 설치하기</button>
-      <div class="guide" id="installGuide">
-        <b style="font-weight:500">설치 방법</b><br>
-        · 안드로이드 / PC 크롬: 위 버튼을 누르면 바로 설치돼요.<br>
-        · 아이폰(사파리): 아래 <b style="font-weight:500">공유 버튼</b> → <b style="font-weight:500">‘홈 화면에 추가’</b>를 눌러주세요.
-      </div>
+<section id="explore" class="gray">
+  <div class="wrap">
+    <div class="sec-title"><span class="pill rv">Explore</span><h2 class="rv">More of Your Muse</h2><p class="rv">궁금한 곳으로 바로 가보세요</p></div>
+    <div class="tiles">
+      <a class="tile rv" href="about.html"><div class="ti"><img src="ceo.jpg" alt=""></div><div class="tt"><small>About</small><b>Brand Story</b><span>21살에 시작한 유이의 꿈</span></div></a>
+      <a class="tile rv" href="packaging.html"><div class="ti"><img src="box_open.jpg" alt=""></div><div class="tt"><small>Packaging</small><b>Gift Box</b><span>내 이름이 새겨진 리본</span></div></a>
+      <a class="tile rv" href="findus.html"><div class="ti"><img src="feed1.jpg" alt=""></div><div class="tt"><small>Find Us</small><b>Instagram · QR</b><span>숏폼과 QR 코드</span></div></a>
+      <a class="tile rv" href="business.html"><div class="ti" style="display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#fbe9f6,#efe6fa)"><img src="logo.png" alt="" style="width:62%;height:auto;object-fit:contain"></div><div class="tt"><small>Business &amp; App</small><b>Our Model</b><span>수익 구조와 앱 설치</span></div></a>
     </div>
   </div>
 </section>
 
-<!-- BRAND FILM -->
 <section id="film" class="film">
   <div class="wrap">
     <span class="pill rv">Brand Film</span>
@@ -574,217 +92,14 @@
 <footer>
   <div class="orb l"></div><div class="orb r"></div>
   <h2>Thank you</h2>
+  <div class="fmenu"><a href="index.html">Home</a> <a href="about.html">About</a> <a href="shop.html">Shop</a> <a href="packaging.html">Packaging</a> <a href="findus.html">Find Us</a> <a href="business.html">Business & App</a> <a href="checkout.html">Checkout</a></div>
   <div class="meta">
     <p class="lora">MUSE DE YOU · CEO Yui Yun · @musedeyou.official</p>
     <p>2025101727 김연우</p>
   </div>
   <small>※ 수업 과제로 만든 가상 브랜드이며, 실제 판매·결제는 이루어지지 않습니다. AI 생성 이미지: ChatGPT 이미지 생성</small>
 </footer>
-
-<!-- 장바구니 -->
-<div class="dim" id="dim" onclick="closeAll()"></div>
-<aside class="drawer" id="drawer">
-  <div class="dhead"><h3>Shopping Bag</h3><button class="x" onclick="closeAll()" aria-label="닫기">×</button></div>
-  <div class="items" id="items"></div>
-  <div class="sum" id="sum"></div>
-</aside>
-
-<!-- 결제 -->
-<div class="modal" id="checkout">
-  <div class="mhead"><h3>Checkout</h3><button class="x" onclick="closeAll()" aria-label="닫기">×</button></div>
-  <div class="steps"><span class="on">01 주문 정보</span><span>—</span><span id="st2">02 계좌이체 안내</span></div>
-  <div id="formWrap">
-    <form id="orderForm" onsubmit="placeOrder(event)">
-      <label>받는 분 이름</label><input name="name" required placeholder="홍길동">
-      <label>연락처</label><input name="phone" required placeholder="010-0000-0000" pattern="[0-9\-]{10,13}">
-      <label>배송 주소</label><input name="addr" required placeholder="서울시 ○○구 ○○로 00">
-      <label>입금자명 (받는 분과 다를 때만)</label><input name="payer" placeholder="비워두면 받는 분 이름으로 해요">
-      <div class="giftopt">
-        <label class="chk"><input type="checkbox" id="giftOn"> 네임 리본 서비스 <b style="font-weight:500;margin-left:auto">+₩3,000</b></label>
-        <div class="giftmore" id="giftMore">
-          <label>리본에 새길 영어 이름</label><input name="giftName" id="giftName" maxlength="12" placeholder="Yeonwoo">
-          <label>메시지 카드 (60자까지)</label><textarea name="giftMsg" id="giftMsg" maxlength="60" placeholder="생일 축하해! 오늘도 너가 너의 뮤즈야 💗"></textarea>
-        </div>
-      </div>
-      <label>할인 코드</label><input name="code" id="codeInput" placeholder="예: MUSE10">
-      <label>결제 수단</label>
-      <div class="pay"><div class="on">무통장 계좌이체</div><div class="off">카드 (준비 중)</div></div>
-      <div class="formsum" id="formSum"></div>
-      <button class="btn" style="margin-top:22px">주문하고 입금 계좌 받기</button>
-    </form>
-  </div>
-  <div id="doneWrap" style="display:none"></div>
-</div>
-
-<div class="lightbox" id="lightbox" onclick="closeLB()"><button class="lbx" aria-label="닫기">×</button><img id="lbImg" alt=""></div>
 <div class="toast" id="toast"></div>
-
-<script>
-const OPTIONS = [
-  {id:'main',  name:'드리밍 쿠션 본품',         desc:'본품 15g + 퍼프 1개',                  price:38000},
-  {id:'set',   name:'본품 + 리필 세트',          desc:'본품 15g + 리필 15g + 퍼프 2개',       price:54000, tag:'BEST'},
-  {id:'refill',name:'리필 단품',                 desc:'리필 15g + 퍼프 1개',                  price:22000}
-];
-const SHADES = [{n:'17 Pearl',c:'#fcf1f6'},{n:'21 Petal',c:'#f7e5ee'},{n:'23 Silk',c:'#f1dae6'}];
-const CODES = {MUSE10:{rate:.10,label:'인스타그램 10%'}, SHORTS10:{rate:.10,label:'숏츠 10%'}, YUI15:{rate:.15,label:'크리에이터 15%'}, APP3000:{won:3000,label:'앱 쿠폰'}};
-let sel = OPTIONS[1], shade = SHADES[1], qty = 1, cart = [];
-try{ cart = JSON.parse(localStorage.getItem('mdy_cart')||'[]'); }catch(e){}
-const won = n => '₩' + n.toLocaleString('ko-KR');
-const $ = id => document.getElementById(id);
-
-function renderOpts(){
-  $('opts').innerHTML = OPTIONS.map(o=>`<div class="opt ${o===sel?'on':''}" onclick="pick('${o.id}')">
-      <div><strong>${o.name}</strong>${o.tag?`<em>${o.tag}</em>`:''}<small>${o.desc}</small></div>
-      <div class="pr">${won(o.price)}</div></div>`).join('');
-  $('shades').innerHTML = SHADES.map((s,i)=>`<div class="shade ${s===shade?'on':''}" onclick="pickShade(${i})"><i style="background:${s.c}"></i>${s.n}</div>`).join('');
-}
-function pick(id){ sel = OPTIONS.find(o=>o.id===id); renderOpts(); }
-function pickShade(i){ shade = SHADES[i]; renderOpts(); }
-function chQty(d){ qty = Math.max(1, Math.min(9, qty+d)); $('qty').textContent = qty; }
-
-function save(){ try{ localStorage.setItem('mdy_cart', JSON.stringify(cart)); }catch(e){} $('cartCount').textContent = cart.reduce((a,b)=>a+b.qty,0); }
-function addCart(silent){
-  const key = sel.id+'|'+shade.n, f = cart.find(c=>c.key===key);
-  if(f) f.qty += qty; else cart.push({key, name:sel.name, shade:shade.n, price:sel.price, qty});
-  save(); if(!silent) toast('쇼핑백에 담았어요');
-}
-function buyNow(){ addCart(true); openCheckout(); }
-function removeItem(i){ cart.splice(i,1); save(); renderCart(); }
-const subtotal = () => cart.reduce((a,c)=>a+c.price*c.qty,0);
-const shipping = s => (s===0||s>=30000) ? 0 : 3000;
-
-function renderCart(){
-  if(!cart.length){ $('items').innerHTML='<div class="empty">Your bag is empty</div>'; $('sum').innerHTML=''; return; }
-  $('items').innerHTML = cart.map((c,i)=>`<div class="item"><img src="cushion.jpg" alt="">
-      <div style="flex:1">${c.name}<br><span style="color:var(--muted)">${c.shade} · ${c.qty}개</span><br><button class="rm" onclick="removeItem(${i})">삭제</button></div>
-      <div class="lora">${won(c.price*c.qty)}</div></div>`).join('');
-  const s = subtotal(), sh = shipping(s);
-  $('sum').innerHTML = `<div class="r"><span>상품 금액</span><span>${won(s)}</span></div>
-    <div class="r"><span>배송비</span><span>${sh?won(sh):'무료'}</span></div>
-    <div class="r t"><span>합계</span><span>${won(s+sh)}</span></div>
-    <button class="btn" onclick="openCheckout()">계좌이체로 주문하기</button><p class="note">3만원 이상 무료배송</p>`;
-}
-function openCart(){ renderCart(); $('dim').style.display='block'; $('drawer').classList.add('open'); }
-function closeAll(){ $('dim').style.display='none'; $('drawer').classList.remove('open'); $('checkout').classList.remove('open'); }
-
-function calc(){
-  const s = subtotal(), c = CODES[($('codeInput').value||'').trim().toUpperCase()];
-  let dc = 0; if(c) dc = c.rate ? Math.round(s*c.rate/10)*10 : Math.min(c.won, s);
-  const sh = shipping(s); const gw = $('giftOn') && $('giftOn').checked ? 3000 : 0; return {s, dc, sh, gw, total:s-dc+sh+gw, c};
-}
-function renderFormSum(){
-  const k = calc();
-  $('formSum').innerHTML = `<div class="r"><span>상품 금액</span><span>${won(k.s)}</span></div>
-   <div class="r"><span>할인 ${k.c?'· '+k.c.label:''}</span><span>${k.dc?'−'+won(k.dc):'-'}</span></div>
-   <div class="r"><span>배송비</span><span>${k.sh?won(k.sh):'무료'}</span></div>
-   ${k.gw?`<div class="r"><span>네임 리본 서비스</span><span>+${won(k.gw)}</span></div>`:''}
-   <div class="r" style="font-weight:500;font-size:16px;border-top:1px solid var(--line);margin-top:6px;padding-top:10px"><span>최종 결제 금액</span><span>${won(k.total)}</span></div>`;
-}
-function openCheckout(){
-  if(!cart.length){ toast('먼저 상품을 담아주세요'); return; }
-  $('drawer').classList.remove('open'); $('dim').style.display='block';
-  $('formWrap').style.display='block'; $('doneWrap').style.display='none'; $('st2').className='';
-  const pre = sessionStorage.getItem('mdy_code'); if(pre && !$('codeInput').value) $('codeInput').value = pre;
-  renderFormSum(); $('checkout').classList.add('open');
-}
-$('codeInput').addEventListener('input', renderFormSum);
-
-function placeOrder(e){
-  e.preventDefault();
-  const f = new FormData(e.target), k = calc(), d = new Date(), due = new Date(d.getTime()+86400000);
-  const p2 = n => String(n).padStart(2,'0');
-  const no = 'MDY' + d.getFullYear() + p2(d.getMonth()+1) + p2(d.getDate()) + '-' + Math.floor(1000+Math.random()*9000);
-  const esc = s => String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  const name = esc(f.get('name')), payer = esc(f.get('payer') || f.get('name'));
-  $('formWrap').style.display='none'; $('st2').className='on'; $('doneWrap').style.display='block';
-  $('doneWrap').innerHTML = `
-    <p style="font-size:15px">${name}님, 주문이 접수되었어요.<br>아래 계좌로 입금하시면 주문이 완료돼요.</p>
-    <div class="acct">
-      <div class="bk">MUSE BANK · 뮤즈은행 (예시 계좌)</div>
-      <div class="no">1030-2025-1727</div>
-      <div class="hd">예금주 (주)뮤즈드유</div>
-      <button onclick="copyAcct()">계좌번호 복사</button>
-    </div>
-    <div class="info">
-      <div class="r"><span>주문번호</span><span class="lora">${no}</span></div>
-      <div class="r"><span>입금하실 금액</span><b style="font-weight:500">${won(k.total)}</b></div>
-      <div class="r"><span>입금자명</span><span>${payer}</span></div>
-      <div class="r"><span>입금 기한</span><span>${due.getMonth()+1}월 ${due.getDate()}일 ${p2(due.getHours())}:${p2(due.getMinutes())}까지</span></div>
-      <div class="r"><span>배송지</span><span style="text-align:right;max-width:62%">${esc(f.get('addr'))}</span></div>
-      ${k.gw?`<div class="r"><span>네임 리본</span><span style="text-align:right;max-width:62%">네임 리본 “${esc(f.get('giftName')||'')}”${f.get('giftMsg')?'<br><span style="color:var(--muted)">카드: '+esc(f.get('giftMsg'))+'</span>':''}</span></div>`:''}
-    </div>
-    <p class="note">· 입금자명과 금액이 같아야 자동으로 확인돼요.<br>· 기한 안에 입금하지 않으면 주문이 자동 취소돼요.<br>· 입금이 확인되면 문자로 알려드리고 1~2일 안에 출발해요.<br>· 수업 과제용 가상 결제 화면이에요. 실제로 입금하지 마세요.</p>
-    <button class="btn" style="margin-top:20px" onclick="finish()">확인</button>`;
-}
-function copyAcct(){
-  const t = '뮤즈은행 1030-2025-1727 (주)뮤즈드유';
-  (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(()=>toast('계좌번호를 복사했어요'), ()=>toast(t));
-}
-function finish(){ cart=[]; save(); $('orderForm').reset(); $('giftMore').classList.remove('show'); closeAll(); toast('주문해 주셔서 감사해요'); }
-
-
-/* 네임 리본 선물 포장 */
-const cleanName = v => v.replace(/[^A-Za-z .'-]/g,'').slice(0,12);
-function drawRibbon(v){ $('ribbonName').textContent = (v||'').trim() || 'Youn woo'; }
-$('giftNamePreview').addEventListener('input', e=>{
-  const v = cleanName(e.target.value); if(v!==e.target.value) e.target.value = v; drawRibbon(v);
-});
-
-$('giftOn').addEventListener('change', e=>{
-  $('giftMore').classList.toggle('show', e.target.checked);
-  $('giftName').required = e.target.checked;
-  if(e.target.checked && !$('giftName').value) $('giftName').value = $('giftNamePreview').value;
-  renderFormSum();
-});
-$('giftName').addEventListener('input', e=>{ const v = cleanName(e.target.value); if(v!==e.target.value) e.target.value = v; });
-function giftOrder(){
-  if(!cart.length){ addCart(true); }
-  openCheckout();
-  $('giftOn').checked = true; $('giftOn').dispatchEvent(new Event('change'));
-}
-drawRibbon('');
-
-
-/* 사진 크게 보기 */
-document.querySelectorAll('.zoomable').forEach(img=>img.addEventListener('click',()=>{
-  $('lbImg').src = img.src; $('lbImg').alt = img.alt; $('lightbox').classList.add('open'); document.body.style.overflow='hidden';
-}));
-function closeLB(){ $('lightbox').classList.remove('open'); document.body.style.overflow=''; }
-addEventListener('keydown', e=>{ if(e.key==='Escape') closeLB(); });
-
-/* 유입 경로 */
-const ROUTES = {
-  instagram:{msg:'인스타그램에서 오셨군요! 첫 구매 <b>10% 할인 코드 MUSE10</b>이 자동으로 들어가요', code:'MUSE10'},
-  shorts:{msg:'유이의 GRWM 숏츠 보고 오셨군요! <b>시청자 10% 코드 SHORTS10</b>이 자동으로 들어가요', code:'SHORTS10'},
-  influencer:{msg:'크리에이터 추천으로 오셨군요! <b>15% 코드 YUI15</b>이 자동으로 들어가요', code:'YUI15'},
-  qr:{msg:'패키지 QR로 오셨군요! 앱을 설치하면 <b>3,000원 쿠폰 APP3000</b>을 드려요', code:'APP3000'}
-};
-const from = new URLSearchParams(location.search).get('from');
-if(ROUTES[from]){
-  $('welcomeText').innerHTML = ROUTES[from].msg; $('welcome').style.display='block'; document.body.classList.add('has-banner');
-  try{ sessionStorage.setItem('mdy_code', ROUTES[from].code); }catch(e){}
-}
-function closeBanner(){ $('welcome').style.display='none'; document.body.classList.remove('has-banner'); }
-
-/* 앱 설치 (PWA) */
-let deferred = null;
-if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(()=>{}); }
-window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; });
-window.addEventListener('appinstalled', () => { toast('앱이 설치되었어요! 홈 화면을 확인해 보세요'); $('installBtn').textContent='설치 완료'; });
-if(window.matchMedia('(display-mode: standalone)').matches){ $('installBtn').textContent='앱으로 보는 중이에요'; }
-function installApp(){
-  if(deferred){ deferred.prompt(); deferred.userChoice.finally(()=>deferred=null); return; }
-  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
-  toast(ios ? '사파리 공유 버튼 → ‘홈 화면에 추가’를 눌러주세요' : '주소창 오른쪽의 설치 아이콘을 눌러주세요');
-  $('installGuide').scrollIntoView({behavior:'smooth',block:'center'});
-}
-
-/* 기타 */
-let tt; function toast(m){ const t=$('toast'); t.textContent=m; t.classList.add('show'); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove('show'),2600); }
-const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target);} }),{threshold:.12});
-document.querySelectorAll('.rv').forEach(el=>io.observe(el));
-addEventListener('scroll', ()=> $('nav').classList.toggle('solid', scrollY > 40));
-renderOpts(); save();
-</script>
+<script src="app.js"></script>
 </body>
 </html>

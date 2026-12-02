@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light only">
+<meta name="supported-color-schemes" content="light">
+<meta name="theme-color" content="#fefbff">
+<title>The Dreaming Cushion · MUSE DE YOU</title>
+<meta name="description" content="THE DREAMING CUSHION 상세페이지 · 옵션, 호수, 성분, 사용법">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="page-shop">
+<div id="welcome"><span id="welcomeText"></span><button onclick="closeBanner()" aria-label="닫기">×</button></div>
+<nav id="nav">
+  <a href="index.html" class="brand"><img src="logo.png" alt="">MUSE DE YOU</a>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="shop.html" class="on" aria-current="page">Shop</a></li>
+    <li><a href="packaging.html">Packaging</a></li>
+    <li><a href="findus.html">Find Us</a></li>
+    <li><a href="business.html">Business & App</a></li>
+  </ul>
+  <a class="bag" href="checkout.html">Bag <span id="cartCount">0</span></a>
+</nav>
+
+<header class="pagehead">
+  <div class="orb l"></div><div class="orb r"></div>
+  <div class="crumb"><a href="index.html">Home</a> / Shop</div>
+  <span class="pill" style="margin-top:16px">Shop</span>
+  <h1>The Dreaming Cushion</h1>
+  <p>보석함에서 꺼낸 듯한 쿠션, 하루 종일 촉촉한 속광</p>
+</header>
+
+<section id="buy" style="padding-top:60px">
+  <div class="wrap product">
+    <div class="rv">
+      <div class="ptitle">
+        <span class="pill">01</span>
+        <div><h2>THE DREAMING CUSHION</h2><p>Beauty, Wrapped in a Dream.</p></div>
+      </div>
+      <div class="specs">
+        <div><span class="cap">Design Concept</span><b>Dreamy Elegance, Inspired by Jewelry</b></div>
+        <div><span class="cap">Signature Details</span><b>Pearlescent Pink · Heart Stitch · Jewel Accent</b></div>
+        <div><span class="cap">Color Palette</span><b>Lavender Pink · Pearl White · Soft Silver</b></div>
+      </div>
+      <div class="buybox">
+        <span class="cap">Option</span>
+        <div class="opts" id="opts"></div>
+        <span class="cap">Shade</span>
+        <div class="shades" id="shades"></div>
+        <div class="buy">
+          <div class="qty"><button onclick="chQty(-1)" aria-label="빼기">−</button><span id="qty">1</span><button onclick="chQty(1)" aria-label="더하기">+</button></div>
+          <button class="btn" onclick="addCart()">Add to Bag</button>
+          <button class="btn line" onclick="buyNow()">바로 구매</button>
+        </div>
+      </div>
+    </div>
+    <div class="pimg rv"><img src="cushion.jpg" alt="THE DREAMING CUSHION" class="zoomable"></div>
+  </div>
+</section>
+
+<section id="features" class="gray">
+  <div class="wrap">
+    <div class="sec-title"><span class="pill rv">Details</span><h2 class="rv">Why You'll Love It</h2><p class="rv">작은 디테일까지 보석처럼</p></div>
+    <div class="feat3">
+      <div class="fcard rv"><div class="num">01</div><h3>하트 퀼팅 커버</h3><p>보석함처럼 도톰한 퀼팅 위에 작은 하트 스티치를 새겼어요. 꺼낼 때마다 설레는 디자인이에요.</p></div>
+      <div class="fcard rv"><div class="num">02</div><h3>실버 MDY 주얼</h3><p>작은 왕관과 하트 펜던트가 달린 실버 엠블럼. 쿠션 하나가 액세서리처럼 빛나요.</p></div>
+      <div class="fcard rv"><div class="num">03</div><h3>진주빛 펄 케이스</h3><p>빛에 따라 은은하게 반짝이는 펄 케이스라서 화장대 위에 올려두기만 해도 예뻐요.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="spec">
+  <div class="wrap specwrap">
+    <div class="rv"><img src="box_open.jpg" alt="쿠션 구성" class="zoomable" style="border-radius:34px;box-shadow:0 26px 60px rgba(229,185,239,.3)"></div>
+    <div class="rv">
+      <span class="pill">Formula</span>
+      <h2 class="h2" style="margin:14px 0 20px">Product Info</h2>
+      <table class="spectable">
+        <tr><th>용량</th><td>본품 15g · 리필 15g</td></tr>
+        <tr><th>자외선 차단</th><td>SPF50+ PA++++</td></tr>
+        <tr><th>마무리</th><td>세미 글로우 (촉촉한 속광)</td></tr>
+        <tr><th>커버력</th><td><span class="dots5">●●●●○</span> 자연스럽게 잡티 커버</td></tr>
+        <tr><th>지속력</th><td><span class="dots5">●●●●○</span> 아침부터 저녁까지</td></tr>
+        <tr><th>추천 피부</th><td>건성 · 복합성 · 모든 피부</td></tr>
+        <tr><th>주요 성분</th><td>히알루론산 · 진주 추출물 · 나이아신아마이드</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="shade" class="gray">
+  <div class="wrap">
+    <div class="sec-title"><span class="pill rv">Shade Guide</span><h2 class="rv">Find Your Shade</h2><p class="rv">내 피부에 맞는 호수를 골라보세요</p></div>
+    <div class="shadeguide">
+      <div class="sg rv"><i style="background:#fcf1f6"></i><b>17 Pearl</b><span>아주 밝은 피부 · 핑크빛 쿨톤</span></div>
+      <div class="sg rv"><i style="background:#f7e5ee"></i><b>21 Petal</b><span>가장 많이 찾는 밝은 피부 · 뉴트럴</span></div>
+      <div class="sg rv"><i style="background:#f1dae6"></i><b>23 Silk</b><span>자연스러운 중간 피부 톤</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="howto">
+  <div class="wrap">
+    <div class="sec-title"><span class="pill rv">How to Use</span><h2 class="rv">3 Steps to Glow</h2></div>
+    <div class="steps3">
+      <div class="st3 rv"><h3>가볍게 찍기</h3><p>퍼프로 쿠션을 2~3번 가볍게 눌러 묻혀요.</p></div>
+      <div class="st3 rv"><h3>톡톡 두드리기</h3><p>얼굴 가운데에서 바깥쪽으로 톡톡 두드려 얇게 펴 발라요.</p></div>
+      <div class="st3 rv"><h3>한 번 더 레이어링</h3><p>커버가 더 필요한 곳만 한 번 더 얇게 올리면 속광 완성!</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="gray">
+  <div class="wrap">
+    <div class="sec-title"><span class="pill rv">FAQ</span><h2 class="rv">자주 묻는 질문</h2></div>
+    <div class="faq rv">
+      <details><summary>리필은 어떻게 갈아 끼우나요?</summary><p>케이스를 열고 안쪽 리필 홈의 손잡이를 위로 당기면 쏙 빠져요. 새 리필을 ‘딸깍’ 소리가 날 때까지 눌러 넣으면 끝!</p></details>
+      <details><summary>어떤 호수를 골라야 할지 모르겠어요.</summary><p>가장 많이 찾는 호수는 21 Petal이에요. 피부가 아주 밝고 핑크빛이 돈다면 17 Pearl, 자연스러운 중간 톤이라면 23 Silk를 추천해요.</p></details>
+      <details><summary>결제는 어떻게 하나요?</summary><p>결제 페이지에서 배송 정보를 적고 결제하기를 누르면 입금 계좌가 나와요. 계좌이체로 입금하면 결제가 완료돼요.</p></details>
+      <details><summary>배송은 얼마나 걸리나요?</summary><p>입금이 확인되면 1~2일 안에 출발해요. 3만원 이상 주문하면 배송비는 무료예요.</p></details>
+      <details><summary>교환이나 환불이 되나요?</summary><p>뜯지 않은 제품은 받은 날로부터 7일 안에 교환·환불할 수 있어요. 호수가 안 맞으면 다른 호수로 1번 무료로 바꿔드려요.</p></details>
+    </div>
+    <a class="nextlink rv" href="packaging.html" style="margin-top:56px"><div><b>선물이라면, 네임 리본 포장</b><span>받는 사람의 영어 이름을 리본에 새겨 드려요</span></div><span class="btn">Packaging →</span></a>
+  </div>
+</section>
+
+<div class="buybar"><div><b id="barPrice">₩54,000</b><small id="barName">본품 + 리필 세트 · 21 Petal</small></div><button class="btn" onclick="buyNow()">바로 구매</button></div>
+
+<footer>
+  <div class="orb l"></div><div class="orb r"></div>
+  <h2>Thank you</h2>
+  <div class="fmenu"><a href="index.html">Home</a> <a href="about.html">About</a> <a href="shop.html">Shop</a> <a href="packaging.html">Packaging</a> <a href="findus.html">Find Us</a> <a href="business.html">Business & App</a> <a href="checkout.html">Checkout</a></div>
+  <div class="meta">
+    <p class="lora">MUSE DE YOU · CEO Yui Yun · @musedeyou.official</p>
+    <p>2025101727 김연우</p>
+  </div>
+  <small>※ 수업 과제로 만든 가상 브랜드이며, 실제 판매·결제는 이루어지지 않습니다. AI 생성 이미지: ChatGPT 이미지 생성</small>
+</footer>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>

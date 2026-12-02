@@ -1,8 +1,8 @@
-const CACHE = 'mdy-v1';
-const FILES = ['./', './index.html', './manifest.json', './logo.png', './ceo.jpg', './cushion.jpg', './icon-192.png', './icon-512.png', './box_closed.jpg', './box_open.jpg'];
+const CACHE = 'mdy-v4';
+const FILES = ['./','./index.html','./about.html','./shop.html','./packaging.html','./findus.html','./business.html','./checkout.html','./style.css','./app.js','./manifest.json','./logo.png','./cushion.jpg','./ceo.jpg','./box_closed.jpg','./box_open.jpg','./qr.png','./icon-192.png','./icon-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
-self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
+self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
-  e.respondWith(fetch(e.request).then(r => { const copy = r.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); return r; }).catch(() => caches.match(e.request)));
+  e.respondWith(fetch(e.request).then(r => { if (r.ok && r.type === 'basic') { const c = r.clone(); caches.open(CACHE).then(x => x.put(e.request, c)); } return r; }).catch(() => caches.match(e.request)));
 });

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light only">
+<meta name="supported-color-schemes" content="light">
+<meta name="theme-color" content="#fefbff">
+<title>Packaging · MUSE DE YOU</title>
+<meta name="description" content="앤티크 화이트 박스와 네임 리본 서비스">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="">
+<div id="welcome"><span id="welcomeText"></span><button onclick="closeBanner()" aria-label="닫기">×</button></div>
+<nav id="nav">
+  <a href="index.html" class="brand"><img src="logo.png" alt="">MUSE DE YOU</a>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="shop.html">Shop</a></li>
+    <li><a href="packaging.html" class="on" aria-current="page">Packaging</a></li>
+    <li><a href="findus.html">Find Us</a></li>
+    <li><a href="business.html">Business & App</a></li>
+  </ul>
+  <a class="bag" href="checkout.html">Bag <span id="cartCount">0</span></a>
+</nav>
+
+<header class="pagehead">
+  <div class="orb l"></div><div class="orb r"></div>
+  <div class="crumb"><a href="index.html">Home</a> / Packaging</div>
+  <span class="pill" style="margin-top:16px">Packaging</span>
+  <h1>This is How It Arrives</h1>
+  <p>문을 열기 전부터 설레도록, 앤티크한 화이트 박스에 담아 보내드려요</p>
+</header>
+
+<section id="gift" class="gift" style="padding-top:40px">
+  <div class="wrap">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <symbol id="orn" viewBox="0 0 60 60">
+          <path d="M4 56 V22 C4 10 10 4 22 4 H56" fill="none" stroke="currentColor" stroke-width="1.2"/>
+          <path d="M10 56 V26 C10 16 16 10 26 10 H56" fill="none" stroke="currentColor" stroke-width=".7"/>
+          <path d="M22 4 C18 12 24 18 30 14 C34 11 31 6 27 8" fill="none" stroke="currentColor" stroke-width="1"/>
+          <path d="M4 22 C12 18 18 24 14 30 C11 34 6 31 8 27" fill="none" stroke="currentColor" stroke-width="1"/>
+          <path d="M17 17 C22 22 26 20 26 16 M17 17 C22 12 20 9 16 10" fill="none" stroke="currentColor" stroke-width=".9"/>
+          <circle cx="17" cy="17" r="1.6" fill="currentColor"/>
+          <path d="M34 4 q4 -3 8 0 M4 34 q-3 4 0 8" fill="none" stroke="currentColor" stroke-width=".8"/>
+        </symbol>
+        <linearGradient id="pkLid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe9f6"/><stop offset="1" stop-color="#f4dcef"/></linearGradient>
+        <linearGradient id="pkWhite" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f7f1f8"/></linearGradient>
+        <linearGradient id="pkSide" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3ecf5"/><stop offset="1" stop-color="#e9dfee"/></linearGradient>
+        <linearGradient id="ckCase" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdfbff"/><stop offset=".5" stop-color="#e3dde9"/><stop offset="1" stop-color="#f6f2f8"/></linearGradient>
+        <linearGradient id="ckTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#f8dcec"/><stop offset="1" stop-color="#eebcd8"/></linearGradient>
+        <linearGradient id="ribbonG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#f6eef8"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+        <pattern id="quilt" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0H16M0 0V16" stroke="#fff" stroke-width="1.1" stroke-dasharray="2.2 2.2"/></pattern>
+        <clipPath id="ckClip"><ellipse cx="0" cy="0" rx="92" ry="52"/></clipPath>
+      </defs>
+    </svg>
+
+    <div class="pkrow">
+      <!-- 닫힌 박스 -->
+      <figure class="pkcard rv">
+        <img src="box_closed.jpg" alt="뮤즈 드 유 화이트 앤티크 박스" class="pkphoto zoomable">
+        <figcaption><b>01 · 받았을 때</b>리본 없이 깔끔한 화이트 앤티크 박스. 가운데에 실버 펄 박으로 찍은 MDY 로고</figcaption>
+      </figure>
+
+      <!-- 열린 박스 -->
+      <figure class="pkcard rv">
+        <img src="box_open.jpg" alt="박스를 연 모습: 핑크 완충재 위 쿠션과 네임 리본" class="pkphoto zoomable">
+        <figcaption><b>02 · 열었을 때</b>핑크 종이 완충재 위에 쿠션이 쏙 고정. 네임 리본과 메시지 카드 함께</figcaption>
+      </figure>
+    </div>
+
+    <div class="pkinfo">
+      <div class="rv">
+        <span class="cap">In the Box</span>
+        <ul class="giftlist" style="margin-top:12px">
+          <li><b>화이트 앤티크 박스</b><span>클래식 액자 테두리 + 실버 펄 MDY 로고</span></li>
+          <li><b>핑크 종이 완충재</b><span>폭신한 연핑크 크링클 페이퍼</span></li>
+          <li><b>쿠션 고정 트레이</b><span>배송 중에 쿠션이 움직이지 않게 꽉 잡아줘요</span></li>
+          <li><b>메시지 카드</b><span>하고 싶은 말을 앤티크 카드에 담아 드려요</span></li>
+        </ul>
+      </div>
+      <div class="rv namebox">
+        <span class="cap">Option · Name Ribbon</span>
+        <h3>내 이름이 새겨진 리본 <small>+ ₩3,000</small></h3>
+        <p>영어 이름을 적으면 쿠션을 감싼 아이보리 새틴 리본에 새겨 드려요.</p>
+        <div class="namein"><input id="giftNamePreview" maxlength="12" placeholder="Youn woo" autocomplete="off"></div>
+        <div>리본 미리보기 · <span class="ribprev" id="ribbonName">Youn woo</span></div>
+        <button class="btn" onclick="giftOrder()">네임 리본 넣어서 바로 주문하기</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="unbox" class="gray">
+  <div class="wrap">
+    <div class="sec-title"><span class="pill rv">Unboxing</span><h2 class="rv">Your Unboxing Moment</h2><p class="rv">상자를 여는 순간까지 선물이 되도록</p></div>
+    <div class="steps3">
+      <div class="st3 rv"><h3>화이트 박스 도착</h3><p>리본 없이 깔끔한 화이트 앤티크 박스. 가운데에 실버 펄 MDY 로고가 반짝여요.</p></div>
+      <div class="st3 rv"><h3>뚜껑을 열면</h3><p>연핑크 뚜껑 안쪽의 문구와 폭신한 핑크 완충재가 먼저 반겨줘요.</p></div>
+      <div class="st3 rv"><h3>내 이름 리본</h3><p>쿠션을 감싼 아이보리 새틴 리본에 내 이름이. 메시지 카드도 함께 들어 있어요.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="orb l"></div><div class="orb r"></div>
+  <h2>Thank you</h2>
+  <div class="fmenu"><a href="index.html">Home</a> <a href="about.html">About</a> <a href="shop.html">Shop</a> <a href="packaging.html">Packaging</a> <a href="findus.html">Find Us</a> <a href="business.html">Business & App</a> <a href="checkout.html">Checkout</a></div>
+  <div class="meta">
+    <p class="lora">MUSE DE YOU · CEO Yui Yun · @musedeyou.official</p>
+    <p>2025101727 김연우</p>
+  </div>
+  <small>※ 수업 과제로 만든 가상 브랜드이며, 실제 판매·결제는 이루어지지 않습니다. AI 생성 이미지: ChatGPT 이미지 생성</small>
+</footer>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
